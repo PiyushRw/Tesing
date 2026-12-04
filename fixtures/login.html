@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; form-action 'none'">
+  <title>Offline form demo</title>
+</head>
+<body>
+  <h1>Offline form demo</h1>
+  <p>Use dummy input only. This form does not authenticate or send data.</p>
+  <form autocomplete="off">
+    <label>Username <input required></label>
+    <label>Password <input type="password" required></label>
+    <button type="submit">Submit</button>
+  </form>
+  <p role="status">Awaiting demo input.</p>
+  <script>
+    document.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.querySelector('[role="status"]').textContent = 'Demo submitted.';
+    });
+  </script>
+</body>
+</html>
